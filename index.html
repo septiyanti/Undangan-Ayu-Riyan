@@ -7,7 +7,7 @@
   <meta name="description" content="Undangan pernikahan Wahyuningsih dan Riyanto. Dengan penuh kebahagiaan kami mengundang Anda untuk hadir.">
   <meta property="og:title" content="The Wedding of Ayu & Riyan">
   <meta property="og:description" content="Wahyuningsih & Riyanto — 22 Desember 2026">
-  <meta property="og:image" content="assets/prewedding.webp">
+  <meta property="og:image" content="assets/prewedding.png">
   <title>The Wedding of Ayu &amp; Riyan</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -125,35 +125,27 @@
     [hidden] { display: none !important; }
     .page[hidden] { display: none; }
 
-    .opening-video-wrap {
-      width: 100%;
-      aspect-ratio: 720 / 1306;
-      max-height: none;
-      position: relative;
-      overflow: visible;
-      z-index: 3;
-      margin-bottom: -68px;
-      background: #080605;
-    }
-    .opening-video {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center top;
-      background: #080605;
-    }
-    .opening-video-wrap::after {
-      content: "";
-      position: absolute;
-      z-index: 2;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 145px;
-      pointer-events: none;
-      background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,.72) 62%, rgba(0,0,0,.96));
-    }
+  .opening-video-wrap {
+  width: 100%;
+  aspect-ratio: 720 / 1306;
+  max-height: none;
+  position: relative;
+  overflow: hidden;
+  z-index: 3;
+  margin-bottom: 0;
+  background: transparent;
+}
+.opening-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+  background: transparent;
+}
+  .opening-video-wrap::after {
+  display: none;
+}
     .video-retry {
       position: absolute;
       z-index: 4;
@@ -196,27 +188,84 @@
   max-height: none;
   object-fit: contain;
   left: 50%;
-  top: 90%;
+  top: 70%;
   transform: translate(-50%, -50%);
   margin: 0;
   filter: drop-shadow(0 5px 10px rgba(38, 8, 5, .14));
+  animation: titleArtEnter 1.5s cubic-bezier(.22,.61,.36,1) both,
+             titleArtFloat 4.5s ease-in-out 1.5s infinite;
+  will-change: transform, opacity;
 }
 
 
-    .section { position: relative; padding: 44px 24px; text-align: center; }
+    .section {
+  position: relative;
+  padding: 30px 24px;
+  text-align: center;
+}
+
+.section.compact {
+  padding-top: 20px;
+  padding-bottom: 22px;
+}
     .section.compact { padding-top: 28px; padding-bottom: 30px; }
-    .section-title { margin: 0 0 8px; color: var(--wine); font: clamp(38px, 9vw, 50px)/1 var(--script); font-weight: 400; }
+/* Judul Assalamualaikum */
+.section-title {
+  margin: 0 0 5px;
+  color: var(--wine);
+  font: clamp(38px, 9vw, 50px)/1 var(--script);
+  font-weight: 400;
+}
     .section-kicker { margin: 0 0 18px; color: #9a7745; font: 10px var(--sans); letter-spacing: .22em; text-transform: uppercase; }
-    .section-copy { max-width: 430px; margin: 0 auto; font: 15px/1.55 var(--serif); }
+    
+    /* Paragraf undangan */
+.section-copy {
+  max-width: 430px;
+  margin: 0 auto;
+  font: 15px/1.55 var(--serif);
+}
     .floral { position: absolute; width: 110px; max-height: 130px; object-fit: contain; pointer-events: none; opacity: .95; }
     .floral.left { left: -12px; top: 18px; }
     .floral.right { right: -12px; bottom: 10px; transform: scaleX(-1); }
-    .divider-art { display: block; width: 90%; max-height: 88px; object-fit: contain; margin: 8px auto 0; }
-    .couple-section { padding-top: 20px; }
+    
+    /* Ornamen bunga bawah */
+.divider-art {
+  display: block;
+  width: 90%;
+  max-height: 88px;
+  object-fit: contain;
+  margin: 14px auto 0;
+}
     .couple-grid { display: grid; grid-template-columns: 1fr; gap: 12px; align-items: center; }
     .person { max-width: 340px; margin: 0 auto; }
-    .person img { width: min(74%, 260px); height: auto; display: block; margin: 0 auto 2px; object-fit: contain; }
-    .person img.groom-photo { mix-blend-mode: multiply; }
+    .person img {
+  width: min(96%, 340px);
+  max-width: 340px;
+  height: auto;
+  display: block;
+  margin: 0 auto 2px;
+  object-fit: contain;
+}
+  
+/* FRAME FOTO BRIDE DAN GROOM */
+.person img {
+  width: min(96%, 340px);
+  max-width: 340px;
+  height: auto;
+  display: block;
+  margin: 0 auto 2px;
+  object-fit: contain;
+  mix-blend-mode: normal;
+  filter: none;
+}
+
+/* Penyesuaian frame groom */
+.person img.groom-photo {
+  mix-blend-mode: normal;
+  filter: none;
+  scale: 1.35;
+}
+
     .person h3 { margin: 2px 0 4px; color: var(--wine); font: clamp(30px, 7vw, 39px)/1 var(--script); font-weight: 400; }
     .person p { margin: 0 auto; max-width: 310px; font: 14px/1.45 var(--serif); }
     .ampersand { color: var(--wine); font: 44px var(--display-script); margin: 0; }
@@ -361,7 +410,311 @@
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
       .js .reveal { opacity: 1; transform: none; }
     }
+    /* Pengaturan posisi konten salam pembuka */
+/* Menggeser seluruh kelompok konten ke atas */
+
+.intro-content {
+  position: relative;
+  transform: translateY(-35px);
+}
+
+/* ANIMASI NAMA PENGANTIN */
+@keyframes titleArtEnter {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -38%) scale(0.88);
+  }
+
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -52%) scale(1.04);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Gerakan mengambang lembut setelah gambar nama muncul */
+@keyframes titleArtFloat {
+  0%, 100% {
+    transform: translate(-50%, -50%) translateY(0) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-7px) scale(1);
+  }
+}
+
+/* SECTION PEMBUKA */
+/* =================================
+   ASSALAMUALAIKUM - LAYOUT KHUSUS
+================================= */
+
+.intro-section {
+  position: relative;
+  padding: 0 22px 10px;
+  margin-top: 1000px;
+  text-align: center;
+  overflow: visible;
+}
+
+/* Konten utama */
+.intro-section .intro-content {
+  position: relative;
+  z-index: 2;
+  max-width: 360px;
+  margin: 0 auto;
+  transform: translateY(-50px);
+}
+
+/* Judul */
+.intro-section .section-title {
+  margin: 0 0 2px;
+  color: var(--wine);
+  font: 26px/1.12 var(--script);
+  font-weight: 400;
+}
+
+/* Garis emas */
+.intro-section .gold-line {
+  width: 42px;
+  height: 1px;
+  margin: 5px auto 7px;
+  background: var(--gold);
+}
+
+/* Paragraf */
+.intro-section .section-copy {
+  max-width: 315px;
+  margin: 0 auto;
+  font: 12px/1.32 var(--serif);
+  color: var(--ink);
+}
+
+/* Ornamen bunga kiri dan kanan */
+.intro-section .floral {
+  position: absolute;
+  width: 82px;
+  max-height: 105px;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: .95;
+  z-index: 1;
+}
+
+.intro-section .floral.left {
+  left: -7px;
+  top: 10px;
+}
+
+/* BATIK MERAH KANAN BAWAH */
+.intro-section .floral.right {
+  right: -2px;
+  bottom: 30px;
+  transform: scaleX(-1) rotate(-18deg);
+  animation: none;
+}
+
+/* Ornamen pembatas bawah */
+.intro-section .divider-art {
+  display: block;
+  width: 90%;
+  max-height: 60px;
+  object-fit: contain;
+  margin: 6px auto 0;
+}
+
+.intro-content {
+  position: relative;
+  transform: none;
+}
+
+.intro-section .section-title {
+  margin: 0 0 2px;
+}
+
+.intro-section .gold-line {
+  margin: 9px auto 10px;
+}
+
+.intro-section .section-copy {
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.intro-section .divider-art {
+  width: 94%;
+  max-height: 78px;
+  margin: 8px auto 0;
+}
+
+/* SECTION MEMPELAI */
+.couple-section {
+  padding: 10px 24px 12px;
+}
+
+.couple-grid {
+  gap: 2px;
+}
+
+.person {
+  max-width: 420px;
+}
+
+.person h3 {
+  margin: 0 0 3px;
+}
+
+.person p {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* SECTION TANGGAL */
+.save-date {
+  padding: 12px 24px 24px;
+}
+/* ANIMASI GERAK LEMBUT */
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes swayLeft {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(2deg) translateY(-3px);
+  }
+}
+
+@keyframes swayRight {
+  0%, 100% {
+    transform: scaleX(-1) rotate(0deg);
+  }
+  50% {
+    transform: scaleX(-1) rotate(2deg) translateY(-3px);
+  }
+}
+
+@keyframes goldPulse {
+  0%, 100% {
+    opacity: .65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Foto kedua mempelai bergerak perlahan */
+.couple-grid .person img {
+  animation: gentleFloat 5s ease-in-out infinite;
+}
+
+.couple-grid .person:first-child img {
+  animation-delay: -1.5s;
+}
+
+.couple-grid .person:last-child img {
+  animation-delay: -3s;
+}
+
+/* Ornamen bunga */
+.floral.left {
+  animation: swayLeft 7s ease-in-out infinite;
+}
+
+.floral.right {
+  animation: swayRight 7s ease-in-out infinite;
+}
+
+/* Ornamen pembatas */
+.divider-art,
+.story-heading-art,
+.footer-batik,
+.gunungan {
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+/* Garis emas */
+.gold-line {
+  animation: goldPulse 3s ease-in-out infinite;
+}
+
+
+/* =================================
+   ASSALAMUALAIKUM - LAYOUT KHUSUS
+================================= */
+
+
+/* FIX SECTION ASSALAMUALAIKUM */
+.section.intro-section {
+  position: relative;
+  padding: 10px 22px 12px !important;
+  margin-top: -25px;
+  text-align: center;
+  overflow: visible;
+}
+
+/* Konten salam */
+.intro-section .intro-content {
+  position: relative;
+  z-index: 2;
+  margin: 0 auto;
+  transform: none;
+}
+
+/* Judul */
+.intro-section .section-title {
+  font-size: 26px;
+  margin: 0 0 3px;
+}
+
+/* Garis emas */
+.intro-section .gold-line {
+  margin: 5px auto 7px;
+}
+
+/* Paragraf */
+.intro-section .section-copy {
+  max-width: 315px;
+  margin: 0 auto;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+/* Ornamen kiri */
+.intro-section .floral.left {
+  left: -7px;
+  top: 10px;
+  width: 75px;
+}
+
+/* Ornamen kanan bawah */
+.intro-section .floral.right {
+  right: -3px;
+  bottom: 20px;
+  width: 78px;
+  transform: scaleX(-1) rotate(-15deg) !important;
+  animation: none !important;
+}
+
+/* Ornamen pembatas */
+.intro-section .divider-art {
+  width: 90%;
+  max-height: 60px;
+  margin: 6px auto 0;
+}
+
   </style>
+
   <script>document.documentElement.classList.add('js');</script>
   <!-- Moontime is loaded locally from assets/moontime-regular.ttf. -->
  </head>
@@ -388,18 +741,23 @@
     </section>
 
     <section class="hero" aria-label="Foto dan nama kedua mempelai">
-      <img class="hero-photo" src="assets/prewedding.webp" alt="Foto prewedding terbaru Wahyuningsih dan Riyanto" fetchpriority="high">
-      <img class="hero-title-art" src="assets/nama-pengantin.webp" alt="The Wedding of Ayu &amp; Riyan">
+      <img class="hero-photo" src="assets/prewedding.png" alt="Foto prewedding terbaru Wahyuningsih dan Riyanto" fetchpriority="high">
+      <img class="hero-title-art" src="assets/nama-pengantin.png" alt="The Wedding of Ayu &amp; Riyan">
     </section>
 
-    <section class="section reveal">
-      <img class="floral left" src="assets/batik-2.webp" alt="" aria-hidden="true">
-      <img class="floral right" src="assets/batik-3.webp" alt="" aria-hidden="true">
-      <h2 class="section-title">Assalamualaikum Wr. Wb.</h2>
-      <div class="gold-line"></div>
-      <p class="section-copy">Atas limpahan rahmat dan karunia Allah Swt., dengan penuh kebahagiaan kami mengundang Bapak/Ibu/Saudara/i untuk turut hadir dalam perayaan pernikahan kami.</p>
-      <img class="divider-art" src="assets/batik-8.webp" alt="" aria-hidden="true">
-    </section>
+<section class="section reveal intro-section">
+  <img class="floral left" src="assets/batik-2.webp" alt="" aria-hidden="true">
+  <img class="floral right" src="assets/batik-3.webp" alt="" aria-hidden="true">
+
+  <div class="intro-content">
+    <h2 class="section-title">Assalamualaikum Wr. Wb.</h2>
+    <div class="gold-line"></div>
+    <p class="section-copy">
+      Atas limpahan rahmat dan karunia Allah Swt., dengan penuh kebahagiaan kami mengundang Bapak/Ibu/Saudara/i untuk turut hadir dalam perayaan pernikahan kami.
+    </p>
+    <img class="divider-art" src="assets/batik-8.webp" alt="" aria-hidden="true">
+  </div>
+</section>
 
     <section class="section couple-section reveal">
       <div class="couple-grid">
@@ -410,7 +768,7 @@
         </article>
         <p class="ampersand">&amp;</p>
         <article class="person">
-          <img class="groom-photo" src="assets/groom.webp" alt="Riyanto, mempelai pria" loading="lazy">
+          <img class="groom-photo" src="assets/groom.png" alt="Riyanto, mempelai pria" loading="lazy">
           <h3>Riyanto / Riyan Gajhil</h3>
           <p>Putra ke-1 Bapak Tursina &amp; Ibu Tarini (Alm.)</p>
         </article>
@@ -419,7 +777,6 @@
     </section>
 
     <section class="section save-date reveal">
-      <img class="gunungan" src="assets/gunungan.webp" alt="Gunungan wayang" loading="lazy">
       <h2 class="section-title">Save the Date</h2>
       <div class="countdown" aria-label="Hitung mundur menuju akad nikah">
         <div class="time-box"><strong id="days">00</strong><span>Days</span></div>
@@ -654,21 +1011,37 @@
     updateCountdown();
     setInterval(updateCountdown, 1000);
 
-    // Animasi elemen saat bagian halaman mulai terlihat.
-    const revealItems = document.querySelectorAll('.reveal');
-    if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.12 });
-      revealItems.forEach(item => observer.observe(item));
-    } else {
-      revealItems.forEach(item => item.classList.add('is-visible'));
-    }
+    // Animasi berulang saat scroll naik dan turun.
+const revealItems = document.querySelectorAll('.reveal');
+
+if ('IntersectionObserver' in window) {
+
+  const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+      } else {
+        entry.target.classList.remove('is-visible');
+      }
+
+    });
+
+  }, {
+    threshold: 0.08,
+    rootMargin: '0px 0px -5% 0px'
+  });
+
+  revealItems.forEach(item => observer.observe(item));
+
+} else {
+
+  revealItems.forEach(item => {
+    item.classList.add('is-visible');
+  });
+
+}
 
     // Salin nomor rekening.
     function showToast(message) {
