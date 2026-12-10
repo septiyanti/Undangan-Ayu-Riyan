@@ -168,33 +168,40 @@
       font: 12px var(--sans);
       cursor: pointer;
     }
-    .hero {
-      position: relative;
-      z-index: 1;
-      padding-top: 0;
-      overflow: hidden;
-      background: transparent;
-      isolation: isolate;
-    }
-    .hero-photo {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: contain;
-      object-position: center top;
-      background: transparent;
-    }
-    .hero-title-art {
-      position: relative;
-      z-index: 2;
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: none;
-      object-fit: contain;
-      margin: -24px auto 0;
-      filter: drop-shadow(0 5px 10px rgba(38, 8, 5, .14));
-    }
+    
+.hero {
+  position: relative;
+  z-index: 1;
+  padding-top: 0;
+  overflow: visible;
+  background: transparent;
+  isolation: isolate;
+}
+
+.hero-photo {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  object-position: center top;
+  background: transparent;
+}
+
+.hero-title-art {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  left: 50%;
+  top: 59%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  filter: drop-shadow(0 5px 10px rgba(38, 8, 5, .14));
+}
+
 
     .section { position: relative; padding: 44px 24px; text-align: center; }
     .section.compact { padding-top: 28px; padding-bottom: 30px; }
